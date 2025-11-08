@@ -9,7 +9,7 @@ class HomeProvider extends ChangeNotifier{
 
 
   void gotoSourcesView(CategoryModel category){
-    homeView = SourcesView();
+    homeView = SourcesView(category: category,);
     title = category.title;
     notifyListeners();
   }
