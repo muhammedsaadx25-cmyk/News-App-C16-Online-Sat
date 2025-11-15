@@ -3,15 +3,16 @@ import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
-import 'package:newsly_app_online_sat/api/models/articles_response/Article.dart';
-import 'package:newsly_app_online_sat/api/models/articles_response/ArticlesResponse.dart';
-import 'package:newsly_app_online_sat/api/models/sources_response/Source.dart';
-import 'package:newsly_app_online_sat/api/models/sources_response/SourcesResponse.dart';
 import 'package:newsly_app_online_sat/core/resources/costant_manager.dart';
+import 'package:newsly_app_online_sat/data/api/models/articles_response/ArticlesResponse.dart';
+import 'package:newsly_app_online_sat/data/api/models/sources_response/Source.dart';
+import 'package:newsly_app_online_sat/data/api/models/sources_response/SourcesResponse.dart';
 import 'package:newsly_app_online_sat/models/category_model.dart';
 
+import 'models/articles_response/Article.dart';
+
 class ApiService {
-  static Future<Either<String, List<Source>>> getSources(
+   Future<Either<String, List<Source>>> getSources(
     CategoryModel category,
   ) async {
     Uri url = Uri.https(ApiConstant.baseUrl, ApiConstant.sourcesEndPoint, {
@@ -44,7 +45,7 @@ class ApiService {
   
   
   
-  static Future<Either<String,List<Article>>> getArticles(Source source, [String? searchKey])async{
+   Future<Either<String,List<Article>>> getArticles(Source source, [String? searchKey])async{
     Map<String, dynamic> params = {
       "apiKey" : ApiConstant.apiKey,
       "sources": source.id,

@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:newsly_app_online_sat/api/models/articles_response/Article.dart';
 import 'package:newsly_app_online_sat/core/resources/colors_manager.dart';
+import 'package:newsly_app_online_sat/data/api/api_service.dart';
+import 'package:newsly_app_online_sat/data/api/models/articles_response/Article.dart';
+import 'package:newsly_app_online_sat/data/data_sources/articles_api_remote_data_source.dart';
+import 'package:newsly_app_online_sat/data/data_sources/sources_api_remote_data_source.dart';
+import 'package:newsly_app_online_sat/data/repositories_impl/articles_repository_impl.dart';
+import 'package:newsly_app_online_sat/data/repositories_impl/sources_repository_impl.dart';
 import 'package:newsly_app_online_sat/features/home/sources/article_item.dart';
 import 'package:newsly_app_online_sat/features/home/sources/articles_view_model.dart';
 import 'package:newsly_app_online_sat/features/home/sources/sources_view_model.dart';
@@ -31,14 +36,16 @@ class _SourcesViewState extends State<SourcesView> {
 
   /// error occurred
   void fetchData() async {
-    sourcesViewModel = SourcesViewModel();
-    articlesViewModel = ArticlesViewModel();
+    sourcesViewModel = SourcesViewModel(
+        sourcesRepository: SourcesRepositoryImpl(
+            dataSource: SourcesApiRemoteDataSource(ApiService()))
+    );
+    articlesViewModel = ArticlesViewModel(articlesRepository: ArticlesRepositoryImpl(datasource: ArticlesApiRemoteDataSource(apiService: ApiService())));
     await sourcesViewModel.loadSources(widget.category);
 
-    if(sourcesViewModel.sources.isNotEmpty){
+    if (sourcesViewModel.sources.isNotEmpty) {
       articlesViewModel.loadArticles(sourcesViewModel.sources[0]);
     }
-
   }
 
   @override
@@ -94,8 +101,9 @@ class _SourcesViewState extends State<SourcesView> {
               return DefaultTabController(
                 length: sourcesViewModel.sources.length,
                 child: TabBar(
-                  onTap: (index){
-                    articlesViewModel.loadArticles(sourcesViewModel.sources[index]);
+                  onTap: (index) {
+                    articlesViewModel.loadArticles(
+                        sourcesViewModel.sources[index]);
                   },
                   isScrollable: true,
                   tabAlignment: TabAlignment.start,

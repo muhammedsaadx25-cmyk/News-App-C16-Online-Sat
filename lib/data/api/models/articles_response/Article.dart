@@ -1,5 +1,6 @@
 
-import 'package:newsly_app_online_sat/api/models/sources_response/Source.dart';
+
+import 'package:newsly_app_online_sat/data/api/models/sources_response/Source.dart';
 
 class Article {
   Article({

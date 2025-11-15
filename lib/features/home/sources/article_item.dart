@@ -2,8 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:newsly_app_online_sat/api/models/articles_response/Article.dart';
 import 'package:newsly_app_online_sat/core/resources/colors_manager.dart';
+import 'package:newsly_app_online_sat/data/api/models/articles_response/Article.dart';
 
 class ArticleItem extends StatelessWidget {
   const ArticleItem({super.key, required this.article});
